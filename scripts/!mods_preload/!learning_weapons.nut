@@ -10,6 +10,7 @@
 		TestScenarioID = "scenario.learning_weapons_test"
 	},
 	TooltipsRegistered = false,
+	ShownCombatHint = false,
 	// These are all the weapon perk groups from Reforged's pgc.rf_weapon collection.
 	WeaponGroupIDs = [
 		"pg.rf_axe",

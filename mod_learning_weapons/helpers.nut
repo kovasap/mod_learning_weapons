@@ -286,7 +286,17 @@
 		{
 			local achievement = (_groupID in ::LearningWeapons.Achievements) ? ::LearningWeapons.Achievements[_groupID] : null;
 			local achievementName = achievement != null ? achievement.Name : _groupID;
-			::Tactical.EventLog.log("[b]" + ::Const.UI.getColorizedEntityName(_actor) + " completed the [color=" + ::Const.UI.Color.PositiveValue + "]" + achievementName + "[/color] achievement![/b]");
+			local thresholds = ::LearningWeapons.getThresholds();
+			local suffix = "";
+
+			if (!progress.Unlocked && progress.Kills < thresholds.Normal)
+			{
+				local perkGroup = ::DynamicPerks.PerkGroups.findById(_groupID);
+				local groupName = perkGroup != null ? perkGroup.getName() : _groupID;
+				suffix = " (" + progress.Kills + "/" + thresholds.Normal + " " + groupName + " kills - hover Experience bar for details)";
+			}
+
+			::Tactical.EventLog.log("[b]" + ::Const.UI.getColorizedEntityName(_actor) + " completed the [color=" + ::Const.UI.Color.PositiveValue + "]" + achievementName + "[/color] achievement![/b]" + suffix);
 		}
 	}
 
@@ -301,12 +311,20 @@
 		return;
 
 	local progress = skill.getProgress(_groupID);
+	local wasUnlocked = progress.Unlocked;
 	progress.Kills = progress.Kills + 1;
 
 	if (_isSpecial)
 		::LearningWeapons.completeAchievement(_actor, _groupID, true);
 
 	::LearningWeapons.checkUnlock(_actor, _groupID);
+
+	if (!wasUnlocked && !progress.Unlocked && !::LearningWeapons.ShownCombatHint &&
+		::Tactical.isActive() && ("EventLog" in ::Tactical) && ::Tactical.EventLog != null)
+	{
+		::LearningWeapons.ShownCombatHint = true;
+		::Tactical.EventLog.log("[color=" + ::Const.UI.Color.PositiveValue + "]Learning Weapons:[/color] Hover over a brother's Experience bar on the character screen to track weapon kills and achievements toward weapon perk groups.");
+	}
 };
 
 // ---------------------------------------------------------------------------
@@ -391,6 +409,31 @@
 	::LearningWeapons.TooltipsRegistered = true;
 };
 
+::LearningWeapons.getProgressSummary <- function( _actor )
+{
+	local total = ::LearningWeapons.WeaponGroupIDs.len();
+	local unlocked = 0;
+
+	if (_actor != null && !::MSU.isNull(_actor))
+	{
+		local skills = _actor.getSkills();
+		local skill = skills != null ? skills.getSkillByID("special.learning_weapons_progress") : null;
+		if (skill != null)
+		{
+			foreach (groupID in ::LearningWeapons.WeaponGroupIDs)
+			{
+				if (skill.getProgress(groupID).Unlocked)
+					unlocked = unlocked + 1;
+			}
+		}
+	}
+
+	return {
+		UnlockedCount = unlocked,
+		TotalCount = total
+	};
+};
+
 ::LearningWeapons.getTooltipEntries <- function( _actor )
 {
 	if (!::LearningWeapons.TooltipsRegistered)
@@ -410,7 +453,8 @@
 		{
 			id = 99,
 			type = "header",
-			text = "Weapon Progression"
+			text = "Weapon Progression",
+			lwWideTooltip = true
 		},
 		{
 			id = 100,

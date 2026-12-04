@@ -4,3 +4,129 @@
 	height: 1.5rem;
 	vertical-align: text-bottom;
 }
+
+/*
+   Widen the Experience bar tooltip so each weapon's kill counter, achievement
+   status, and unlock label fit cleanly on a single line.
+*/
+.tooltip-module.lw-wide-tooltip,
+.tooltip-module.is-full-width.lw-wide-tooltip
+{
+	width: 54.0rem !important;
+	max-width: 54.0rem !important;
+	background-size: 100% 90.0rem !important;
+}
+
+.tooltip-module.lw-wide-tooltip > div,
+.tooltip-module.is-full-width.lw-wide-tooltip > div,
+.tooltip-module.lw-wide-tooltip .lw-wide-ancestor,
+.tooltip-module.is-full-width.lw-wide-tooltip .lw-wide-ancestor,
+.tooltip-module.lw-wide-tooltip .ui-control-tooltip-module-bottom-devider,
+.tooltip-module.is-full-width.lw-wide-tooltip .ui-control-tooltip-module-bottom-devider,
+.tooltip-module.lw-wide-tooltip .row,
+.tooltip-module.is-full-width.lw-wide-tooltip .row
+{
+	float: none !important;
+	width: auto !important;
+	max-width: none !important;
+}
+
+.tooltip-module.lw-wide-tooltip .lw-flex-row,
+.tooltip-module.is-full-width.lw-wide-tooltip .lw-flex-row
+{
+	display: flex !important;
+	align-items: flex-start !important;
+	float: none !important;
+	width: auto !important;
+	max-width: none !important;
+}
+
+.tooltip-module.lw-wide-tooltip .lw-flex-row > .l-left-column,
+.tooltip-module.is-full-width.lw-wide-tooltip .lw-flex-row > .l-left-column
+{
+	float: none !important;
+	flex: 0 0 auto !important;
+}
+
+.tooltip-module.lw-wide-tooltip .lw-flex-row > .lw-flex-grow,
+.tooltip-module.is-full-width.lw-wide-tooltip .lw-flex-row > .lw-flex-grow
+{
+	float: none !important;
+	flex: 1 1 auto !important;
+	width: auto !important;
+	max-width: none !important;
+	min-width: 0 !important;
+}
+
+.tooltip-module.lw-wide-tooltip .lw-flex-grow div,
+.tooltip-module.is-full-width.lw-wide-tooltip .lw-flex-grow div,
+.tooltip-module.lw-wide-tooltip .row.lw-single-col-row div,
+.tooltip-module.is-full-width.lw-wide-tooltip .row.lw-single-col-row div,
+.tooltip-module.lw-wide-tooltip .row .title,
+.tooltip-module.is-full-width.lw-wide-tooltip .row .title,
+.tooltip-module.lw-wide-tooltip .row .description,
+.tooltip-module.is-full-width.lw-wide-tooltip .row .description,
+.tooltip-module.lw-wide-tooltip .row .text,
+.tooltip-module.is-full-width.lw-wide-tooltip .row .text,
+.tooltip-module.lw-wide-tooltip .row .hint,
+.tooltip-module.is-full-width.lw-wide-tooltip .row .hint
+{
+	float: none !important;
+	width: auto !important;
+	max-width: none !important;
+}
+
+/*
+   Compact weapon perk group counter shown at the right edge of the Experience
+   bar to signal that hovering the bar reveals Weapon Progression.
+*/
+.lw-xp-weapon-badge
+{
+	position: absolute;
+	top: 50%;
+	right: 0.4rem;
+	transform: translateY(-50%);
+	z-index: 3;
+	display: flex;
+	align-items: center;
+	padding: 0.1rem 0.3rem;
+	background-color: transparent;
+	border: none;
+	pointer-events: none;
+}
+
+.lw-xp-weapon-badge img
+{
+	position: static;
+	width: 1.4rem;
+	height: 1.4rem;
+	margin-right: 0.3rem;
+}
+
+.lw-xp-weapon-badge .lw-xp-weapon-badge-label
+{
+	position: static;
+	width: auto;
+	color: #e6d5b8;
+	line-height: 1.4rem;
+	white-space: nowrap;
+	text-shadow: 1px 1px 1px #000000;
+}
+
+.lw-xp-weapon-badge.lw-has-unlocks .lw-xp-weapon-badge-label
+{
+	color: #f6d57a;
+}
+
+/*
+   Note displayed under Reforged's Perk Groups / Perks preview in the Hire
+   screen explaining why weapon perk groups are absent on new recruits.
+*/
+.lw-hire-weapon-note
+{
+	margin-top: 0.8rem;
+	padding: 0 1.2rem;
+	text-align: center;
+	color: #c8b89a;
+	line-height: 1.4rem;
+}

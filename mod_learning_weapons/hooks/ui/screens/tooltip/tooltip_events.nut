@@ -12,7 +12,7 @@
 		// Tactical.getEntityByID also resolves roster brothers while on the world
 		// map, which is where the character screen is normally used.
 		local entity = ::Tactical.getEntityByID(_entityId);
-		if (entity == null || entity.getType() != ::Const.EntityType.Player || !entity.isPlayerControlled())
+		if (entity == null || entity.getType() != ::Const.EntityType.Player || !entity.isPlayerControlled() || ::MSU.isEqual(entity, ::MSU.getDummyPlayer()))
 			return ret;
 
 		if (ret == null)
