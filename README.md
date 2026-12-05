@@ -1,5 +1,18 @@
 # Learning Weapons
 
+## Motivation
+
+In Battle Brothers Reforged, there are a lot of variables that go into
+generating a new brother.
+This makes it so that it is hard to have much control over how you want to build
+your entire company without going through many, many potential hires.
+See some more context on this at
+https://discord.com/channels/1006908336991645757/1528585551412990125.
+
+To help manage this a bit, this mod gives some control back to the player by
+essentially giving all weapon perk groups to all brothers, albeit gated behind a
+bit of progression.
+
 ## Description
 
 This mod removes all weapon perk groups from new brothers, but adds the ability
@@ -57,16 +70,3 @@ Additionally, this mod adds a new origin, "Learning Weapons - Test", that
 includes one brother carrying each weapon type, and where the kill thresholds to
 get perk groups are lowered to one normal kill and one special kill.
 This is to help test that the mod works.
-
-## Motivation
-
-In Battle Brothers Reforged, there are a lot of variables that go into
-generating a new brother.
-This makes it so that it is hard to have much control over how you want to build
-your entire company without going through many, many potential hires.
-See some more context on this at
-https://discord.com/channels/1006908336991645757/1528585551412990125.
-
-To help manage this a bit, this mod gives some control back to the player by
-essentially giving all weapon perk groups to all brothers, albeit gated behind a
-bit of progression.

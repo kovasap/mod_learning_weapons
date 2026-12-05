@@ -119,14 +119,31 @@
 }
 
 /*
-   Note displayed under Reforged's Perk Groups / Perks preview in the Hire
-   screen explaining why weapon perk groups are absent on new recruits.
+   Note displayed as a perk row in the middle of Reforged's Perk Groups preview
+   on the Hire screen explaining why weapon perk groups are absent on recruits.
 */
-.lw-hire-weapon-note
+.hire-screen-perkgroups-container .perks-row.lw-hire-weapon-note-row
 {
-	margin-top: 0.8rem;
-	padding: 0 1.2rem;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	float: none;
+	clear: both;
+	width: 100%;
+	height: auto !important;
+	min-height: 2.2rem;
+	margin: 0.2rem 0;
+	padding: 0.2rem 0.6rem;
+	box-sizing: border-box;
+}
+
+.hire-screen-perkgroups-container .lw-hire-weapon-note
+{
+	width: auto;
+	max-width: 28.0rem;
 	text-align: center;
+	font-size: 1.15rem !important;
+	line-height: 1.35rem;
 	color: #c8b89a;
-	line-height: 1.4rem;
+	white-space: normal;
 }
