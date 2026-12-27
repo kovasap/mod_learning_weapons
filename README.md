@@ -1,5 +1,7 @@
 # Learning Weapons
 
+An overview of this mod and some others I've been working on can be found at https://www.youtube.com/watch?v=g02Lj_zP2b8.  This might be outdated as I change things.
+
 ## Motivation
 
 In Battle Brothers Reforged, there are a lot of variables that go into
